@@ -1,5 +1,3 @@
-export MODULE := Lab1
-
 CC = gcc
 CFLAGS += -O1 -std=gnu11 -ggdb -Wall -Werror -Wno-unused-result -Wno-unused-value -Wno-unused-variable
 INCLUDES = -Iinclude
@@ -8,10 +6,9 @@ DEPS := $(wildcard include/*.h) $(SRCS)
 OBJS := $(SRCS:src/%.c=%.o)
 TARGET = gen-expr
 
-.PHONY: all git test clean commit-and-make
+.PHONY: all clean
 
-.DEFAULT_GOAL := commit-and-make
-commit-and-make: git all
+.DEFAULT_GOAL := all
 
 all: $(TARGET)
 
@@ -23,5 +20,3 @@ $(TARGET): $(OBJS)
 
 clean:
 	rm -f *.o $(TARGET)
-
-include Makefile.lab

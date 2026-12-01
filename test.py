@@ -72,7 +72,7 @@ def _sources_newer_than(target: Path) -> bool:
 
 
 def ensure_gen_expr() -> bool:
-    """Build ./gen-expr via `make all` (skipping git commit hook) if missing or stale."""
+    """Build ./gen-expr via `make all` if missing or stale."""
     gen_expr = LAB_DIR / "gen-expr"
     if gen_expr.is_file() and os.access(gen_expr, os.X_OK) and not _sources_newer_than(gen_expr):
         return True

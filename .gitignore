@@ -4,5 +4,6 @@
 !*.h
 !Makefile*
 !.gitignore
+!README.md
 !*.py
 .code.c
